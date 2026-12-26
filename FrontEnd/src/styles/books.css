@@ -1,0 +1,524 @@
+
+/* TRANG DANH SÁCH SÁCH */
+
+.books-page {
+  padding-top: 25px;
+  padding-bottom: 60px;
+}
+
+.breadcrumb {
+  display: flex;
+  gap: 10px;
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.breadcrumb a:hover {
+  color: var(--primary-color);
+}
+
+.books-title {
+  margin-bottom: 25px;
+}
+
+.books-title h1 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.books-title p {
+  color: #777;
+  font-size: 14px;
+}
+
+/* LAYOUT */
+.books-layout {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 30px;
+}
+
+/* FILTER */
+.filter-sidebar {
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 20px;
+  height: fit-content;
+}
+
+.filter-sidebar > h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.filter-group {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.filter-group h4 {
+  margin-bottom: 15px;
+}
+
+.filter-group label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filter-group input {
+  accent-color: var(--primary-color);
+}
+
+.stock-filter {
+  font-weight: 500;
+}
+
+.filter-button,
+.reset-button {
+  width: 100%;
+  padding: 11px;
+  border-radius: 7px;
+  margin-bottom: 10px;
+}
+
+.filter-button {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+}
+
+.reset-button {
+  background: white;
+  border: 1px solid var(--border-color);
+  color: #555;
+}
+
+/* TOOLBAR */
+.books-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  background: white;
+  padding: 10px 13px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+}
+
+.books-toolbar select {
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  background: white;
+}
+
+/* BOOK GRID */
+.books-content .book-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px 18px;
+}
+
+.books-content .book-cover {
+  height: 220px;
+}
+
+/* EMPTY */
+.empty-books {
+  text-align: center;
+  background: white;
+  padding: 60px 20px;
+  border-radius: 10px;
+}
+
+.empty-books p {
+  color: #777;
+  margin: 15px 0;
+}
+
+.empty-books button {
+  background: var(--primary-color);
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 7px;
+}
+
+/* PAGINATION */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.pagination button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: white;
+}
+
+.pagination button.active {
+  background: var(--primary-color);
+  color: white;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .books-layout {
+    grid-template-columns: 190px 1fr;
+    gap: 18px;
+  }
+
+  .books-content .book-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .books-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .books-toolbar {
+    flex-direction: column;
+  }
+}
+
+/* CHI TIẾT SÁCH */
+
+.detail-page {
+  padding-top: 25px;
+  padding-bottom: 60px;
+}
+
+.detail-container {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  gap: 35px;
+  background: white;
+  border-radius: 12px;
+  padding: 35px;
+  border: 1px solid var(--border-color);
+}
+
+.detail-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.detail-book-cover {
+  width: 270px;
+  height: 390px;
+  padding: 25px;
+  border-radius: 8px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 5px 8px 20px #0003;
+}
+
+.detail-book-cover h2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+}
+
+.detail-book-cover p {
+  font-size: 14px;
+}
+
+.book-category {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: #e8f1eb;
+  color: var(--primary-color);
+  font-size: 13px;
+}
+
+.detail-information h1 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  margin: 18px 0;
+}
+
+.detail-author {
+  color: #777;
+}
+
+.detail-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+  font-size: 14px;
+}
+
+.detail-rating span {
+  color: #777;
+}
+
+.detail-price {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.detail-price strong {
+  color: var(--accent-color);
+  font-size: 30px;
+}
+
+.detail-price del {
+  color: #999;
+}
+
+.discount {
+  background: #fce8e4;
+  color: #b74730;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.stock-status {
+  color: #28805b;
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+
+.quantity-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.quantity-control button {
+  background: white;
+  border: none;
+  padding: 9px;
+}
+
+.quantity-control button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.quantity-control span {
+  padding: 0 15px;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.detail-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+.detail-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.add-cart-button {
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  background: white;
+}
+
+.buy-now-button {
+  color: white;
+  border: 1px solid var(--primary-color);
+  background: var(--primary-color);
+}
+
+.detail-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid var(--border-color);
+}
+
+.detail-benefits div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #666;
+}
+
+/* MÔ TẢ VÀ THÔNG TIN */
+
+.book-description {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  margin-top: 35px;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.book-description h2,
+.review-section h2,
+.related-books h2 {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.book-description p {
+  line-height: 1.8;
+  color: #555;
+}
+
+.book-description table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.book-description td {
+  padding: 12px 5px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.book-description td:first-child {
+  color: #777;
+}
+
+/* ĐÁNH GIÁ */
+
+.review-section {
+  background: white;
+  padding: 30px;
+  margin-top: 35px;
+  border-radius: 10px;
+}
+
+.review-summary {
+  margin-bottom: 25px;
+}
+
+.review-summary strong {
+  font-size: 30px;
+}
+
+.review-summary span {
+  color: #e6aa34;
+  margin-left: 12px;
+}
+
+.review-summary p {
+  color: #777;
+  margin-top: 5px;
+}
+
+.review-card {
+  padding: 20px 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.review-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.review-heading span {
+  color: #e6aa34;
+}
+
+.review-card p {
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.review-card small {
+  color: #999;
+}
+
+/* SÁCH LIÊN QUAN */
+
+.related-books {
+  margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+  .detail-container,
+  .book-description {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-book-cover {
+    width: 220px;
+    height: 320px;
+  }
+
+  .detail-information h1 {
+    font-size: 25px;
+  }
+
+  .detail-benefits {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .detail-container {
+    padding: 18px;
+  }
+
+  .detail-actions {
+    flex-direction: column;
+  }
+}

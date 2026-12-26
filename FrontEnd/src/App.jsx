@@ -1,31 +1,46 @@
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route
+} from "react-router-dom";
 
 import Header from "./components/Header";
 import Home from "./pages/Home";
-import Footer from "./components/Footer";
+import Books from "./pages/Books";
+import BookDetail from "./pages/BookDetail";
 
 import "./styles/global.css";
 import "./styles/customer.css";
+import "./styles/books.css";
 
 function App() {
   return (
     <BrowserRouter>
+
       <Header />
 
       <Routes>
-        <Route path="/" element={<Home />} />
 
+        {/* Trang chủ */}
+        <Route
+          path="/"
+          element={<Home />}
+        />
+
+        {/* Danh sách sách */}
         <Route
           path="/books"
-          element={<h1>Danh sách sách</h1>}
+          element={<Books />}
         />
 
+        {/* Chi tiết sách */}
         <Route
           path="/books/:id"
-          element={<h1>Chi tiết sách</h1>}
+          element={<BookDetail />}
         />
 
+        {/* Các trang sẽ xây dựng ở giai đoạn sau */}
         <Route
           path="/cart"
           element={<h1>Giỏ hàng</h1>}
@@ -45,10 +60,14 @@ function App() {
           path="/login"
           element={<h1>Đăng nhập</h1>}
         />
+
+        <Route
+          path="*"
+          element={<h1>404 - Không tìm thấy trang</h1>}
+        />
+
       </Routes>
 
-      <Footer />
-      
     </BrowserRouter>
   );
 }
