@@ -1,319 +1,373 @@
 
 import { useState } from "react";
-import { useParams, Link } from "react-router-dom";
-import {
-  ShoppingCart,
-  Star,
-  Truck,
-  ShieldCheck,
-  Minus,
-  Plus
-} from "lucide-react";
-
+import { Link, useParams, useNavigate } from "react-router-dom";
+import { Heart } from "lucide-react";
 import books from "../data/books";
-import BookCard from "../components/BookCard";
-import "../styles/books.css";
+import BookCover from "../components/BookCover";
 
 function BookDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
 
   const book = books.find(
     (item) => item.id === Number(id)
   );
 
   const [quantity, setQuantity] = useState(1);
+  const [favorite, setFavorite] = useState(false);
 
   if (!book) {
     return (
-      <div className="container empty-books">
+      <div className="container">
         <h2>Không tìm thấy sách</h2>
         <Link to="/books">Quay lại danh sách sách</Link>
       </div>
     );
   }
 
-  const relatedBooks = books.filter(
-    (item) =>
-      item.category === book.category &&
-      item.id !== book.id
-  );
+  const addToCart = () => {
+    if (!book.stock) return;
 
-  function addToCart() {
-    alert(
-      `Đã thêm ${quantity} cuốn "${book.name}" vào giỏ hàng!`
+    const cart = JSON.parse(
+      localStorage.getItem("cart") || "[]"
     );
-  }
 
-  function buyNow() {
-    addToCart();
-    // Chuyển sang giỏ hàng khi hoàn thiện chức năng giỏ hàng.
-  }
+    const existingBook = cart.find(
+      (item) => item.id === book.id
+    );
+
+    if (existingBook) {
+      existingBook.quantity += quantity;
+    } else {
+      cart.push({
+        ...book,
+        quantity
+      });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    window.dispatchEvent(new Event("cartUpdated"));
+
+    alert("Đã thêm sách vào giỏ hàng!");
+  };
+
+  const formatPrice = (price) =>
+    price.toLocaleString("vi-VN") + "đ";
+
+  const relatedBooks = books
+    .filter((item) => item.id !== book.id)
+    .slice(0, 5);
+
+  const isMainBook = book.id === 1;
 
   return (
-    <main className="container detail-page">
+    <main className="detail-page">
 
-      {/* BREADCRUMB */}
-      <div className="breadcrumb">
-        <Link to="/">Trang chủ</Link>
-        <span>/</span>
-        <Link to="/books">Sách</Link>
-        <span>/</span>
-        <span>{book.name}</span>
-      </div>
+      <div className="container">
 
-      {/* THÔNG TIN SÁCH */}
-      <section className="detail-container">
-
-        <div className="detail-image">
-
-          <div
-            className="detail-book-cover"
-            style={{
-              backgroundColor: book.color
-            }}
-          >
-            <h2>{book.name}</h2>
-            <p>{book.author}</p>
-          </div>
-
+        {/* BREADCRUMB */}
+        <div className="detail-breadcrumb">
+          <Link to="/">Trang chủ</Link>
+          {" / "}
+          <Link to="/books">Sách</Link>
+          {" / "}
+          <span>{book.category}</span>
+          {" / "}
+          <span>{book.name}</span>
         </div>
 
-        <div className="detail-information">
+        {/* PRODUCT INFORMATION */}
+        <section className="product-detail">
 
-          <span className="book-category">
-            {book.category}
-          </span>
+          {/* BOOK COVER */}
+          <BookCover book={book} className="detail-cover" loading="eager" />
 
-          <h1>{book.name}</h1>
+          {/* BOOK INFORMATION */}
+          <div className="detail-information">
 
-          <p className="detail-author">
-            Tác giả: <strong>{book.author}</strong>
-          </p>
+            <div className="detail-badges">
+              <span>{book.category}</span>
 
-          <div className="detail-rating">
-            <Star
-              size={18}
-              fill="#e6aa34"
-              color="#e6aa34"
-            />
+              {book.oldPrice && (
+                <span className="discount-badge">
+                  Giảm{" "}
+                  {Math.round(
+                    (1 - book.price / book.oldPrice) * 100
+                  )}%
+                </span>
+              )}
+            </div>
 
-            <strong>{book.rating}</strong>
+            <h1>{book.name}</h1>
 
-            <span>
-              {book.reviews} đánh giá
-            </span>
+            <p className="detail-author">
+              Tác giả: <strong>{book.author}</strong>
+            </p>
 
-            <span>
-              Đã bán {book.sold.toLocaleString("vi-VN")}
-            </span>
-          </div>
+            <div className="detail-rating">
+              <span>★★★★★</span>
+              <strong>4,8</strong>
+              <small>· 126 đánh giá · Đã bán 1.240</small>
+            </div>
 
-          <div className="detail-price">
-            <strong>
-              {book.price.toLocaleString("vi-VN")}đ
-            </strong>
+            <div className="detail-price">
+              <strong>{formatPrice(book.price)}</strong>
 
-            {book.oldPrice && (
-              <del>
-                {book.oldPrice.toLocaleString("vi-VN")}đ
-              </del>
-            )}
+              {book.oldPrice && (
+                <del>{formatPrice(book.oldPrice)}</del>
+              )}
+            </div>
 
-            {book.oldPrice && (
-              <span className="discount">
-                Giảm {Math.round(
-                  (1 - book.price / book.oldPrice) * 100
-                )}%
-              </span>
-            )}
-          </div>
+            <p className="stock-status">
+              {book.stock
+                ? "Còn hàng · Giao trong 2–4 ngày"
+                : "Hết hàng"}
+            </p>
 
-          <p className="stock-status">
-            {book.stock > 0
-              ? `Còn hàng (${book.stock} cuốn)`
-              : "Hết hàng"}
-          </p>
+            <div className="quantity-row">
+              <span>Số lượng</span>
 
-          {/* SỐ LƯỢNG */}
-          <div className="quantity-section">
+              <div className="quantity-control">
+                <button
+                  onClick={() =>
+                    setQuantity(Math.max(1, quantity - 1))
+                  }
+                >
+                  −
+                </button>
 
-            <span>Số lượng</span>
+                <span>{quantity}</span>
 
-            <div className="quantity-control">
+                <button
+                  onClick={() => setQuantity(quantity + 1)}
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <div className="detail-actions">
 
               <button
-                disabled={quantity <= 1}
-                onClick={() =>
-                  setQuantity(quantity - 1)
-                }
+                className="add-cart-button"
+                onClick={addToCart}
+                disabled={!book.stock}
               >
-                <Minus size={16} />
+                Thêm vào giỏ hàng
               </button>
-
-              <span>{quantity}</span>
 
               <button
-                disabled={quantity >= book.stock}
-                onClick={() =>
-                  setQuantity(quantity + 1)
-                }
+                className="buy-now-button"
+                disabled={!book.stock}
+                onClick={() => {
+                  addToCart();
+                  navigate("/cart");
+                }}
               >
-                <Plus size={16} />
+                Mua ngay
+              </button>
+
+              <button
+                className={`favorite-button ${
+                  favorite ? "selected" : ""
+                }`}
+                onClick={() => setFavorite(!favorite)}
+                aria-label="Yêu thích"
+              >
+                <Heart size={18} fill={favorite ? "currentColor" : "none"} />
               </button>
 
             </div>
 
-          </div>
+            {/* PAYMENT INFORMATION */}
+            <div className="detail-benefits">
 
-          {/* BUTTON */}
-          <div className="detail-actions">
+              <div>
+                <strong>Thanh toán linh hoạt</strong>
+                <p>MoMo, ZaloPay, QR hoặc COD</p>
+              </div>
 
-            <button
-              className="add-cart-button"
-              disabled={book.stock === 0}
-              onClick={addToCart}
-            >
-              <ShoppingCart size={19} />
-              Thêm vào giỏ hàng
-            </button>
+              <div>
+                <strong>Đổi trả dễ dàng</strong>
+                <p>Theo chính sách của cửa hàng</p>
+              </div>
 
-            <button
-              className="buy-now-button"
-              disabled={book.stock === 0}
-              onClick={buyNow}
-            >
-              Mua ngay
-            </button>
-
-          </div>
-
-          {/* CAM KẾT */}
-          <div className="detail-benefits">
-
-            <div>
-              <Truck size={22} />
-              <span>Giao hàng toàn quốc</span>
             </div>
 
-            <div>
-              <ShoppingCart size={22} />
-              <span>Thanh toán linh hoạt</span>
-            </div>
-
-            <div>
-              <ShieldCheck size={22} />
-              <span>Đổi trả dễ dàng</span>
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* GIỚI THIỆU */}
-      <section className="book-description">
-
-        <div>
-          <h2>Giới thiệu sách</h2>
-          <p>{book.description}</p>
-        </div>
-
-        <div>
-          <h2>Thông tin chi tiết</h2>
-
-          <table>
-            <tbody>
-              <tr>
-                <td>Tác giả</td>
-                <td>{book.author}</td>
-              </tr>
-
-              <tr>
-                <td>Thể loại</td>
-                <td>{book.category}</td>
-              </tr>
-
-              <tr>
-                <td>Nhà xuất bản</td>
-                <td>{book.publisher}</td>
-              </tr>
-
-              <tr>
-                <td>Số trang</td>
-                <td>{book.pages}</td>
-              </tr>
-
-              <tr>
-                <td>Tình trạng</td>
-                <td>
-                  {book.stock > 0 ? "Còn hàng" : "Hết hàng"}
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-        </div>
-
-      </section>
-
-      {/* ĐÁNH GIÁ */}
-      <section className="review-section">
-
-        <h2>Đánh giá của độc giả</h2>
-
-        <div className="review-summary">
-          <strong>{book.rating}/5</strong>
-          <span>★★★★★</span>
-          <p>{book.reviews} đánh giá</p>
-        </div>
-
-        <div className="review-card">
-          <div className="review-heading">
-            <strong>Minh Anh</strong>
-            <span>★★★★★</span>
-          </div>
-
-          <p>
-            Sách rất hay, nội dung ý nghĩa.
-            Chất lượng giấy tốt và đóng gói cẩn thận.
-          </p>
-
-          <small>12/12/2026</small>
-        </div>
-
-        <div className="review-card">
-          <div className="review-heading">
-            <strong>Quốc Bảo</strong>
-            <span>★★★★★</span>
-          </div>
-
-          <p>
-            Nội dung dễ hiểu, rất đáng để đọc.
-          </p>
-
-          <small>10/12/2026</small>
-        </div>
-
-      </section>
-
-      {/* SÁCH LIÊN QUAN */}
-      {relatedBooks.length > 0 && (
-        <section className="related-books">
-
-          <h2>Có thể bạn cũng thích</h2>
-
-          <div className="book-grid">
-            {relatedBooks.map((item) => (
-              <BookCard
-                key={item.id}
-                book={item}
-              />
-            ))}
           </div>
 
         </section>
-      )}
+
+        {/* DESCRIPTION AND SPECIFICATIONS */}
+        <section className="detail-description">
+
+          <div className="book-introduction">
+
+            <h2>Giới thiệu sách</h2>
+
+            {isMainBook ? (
+              <>
+                <p>
+                  Santiago, một chàng chăn cừu trẻ người
+                  Andalusia, hai lần mơ thấy một kho báu
+                  ở chân Kim tự tháp. Anh bán đàn cừu,
+                  vượt biển sang châu Phi và bắt đầu
+                  hành trình đi tìm điều mà số phận đã
+                  gọi tên mình.
+                </p>
+
+                <p>
+                  Cuốn tiểu thuyết ngắn, dễ đọc, hợp với
+                  những ai đang đứng trước một ngã rẽ
+                  và cần một lý do để bước tiếp.
+                </p>
+              </>
+            ) : (
+              <p>
+                {book.name} là một tác phẩm của
+                {` ${book.author}`}, thuộc thể loại
+                {` ${book.category}`}.
+              </p>
+            )}
+
+          </div>
+
+          <div className="book-specifications">
+
+            <h2>Thông tin chi tiết</h2>
+
+            <div>
+              <span>Tác giả</span>
+              <strong>{book.author}</strong>
+            </div>
+
+            <div>
+              <span>Thể loại</span>
+              <strong>
+                {isMainBook ? "Văn học nước ngoài" : book.category}
+              </strong>
+            </div>
+
+            <div>
+              <span>Hình thức</span>
+              <strong>Bìa mềm</strong>
+            </div>
+
+            <div>
+              <span>Ngôn ngữ</span>
+              <strong>Tiếng Việt</strong>
+            </div>
+
+            <div>
+              <span>Số trang</span>
+              <strong>{isMainBook ? "228" : "Chưa cập nhật"}</strong>
+            </div>
+
+            <div>
+              <span>Mã sách</span>
+              <strong>
+                SKU-{String(book.id).padStart(4, "0")}
+              </strong>
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* CUSTOMER REVIEWS */}
+        <section className="detail-reviews">
+
+          <div className="review-heading">
+            <h2>Đánh giá của độc giả</h2>
+
+            <button
+              onClick={() =>
+                alert("Vui lòng đăng nhập để viết đánh giá")
+              }
+            >
+              Viết đánh giá
+            </button>
+          </div>
+
+          <div className="review-grid">
+
+            <div className="review-card">
+              <div className="review-top">
+                <strong>Minh Anh</strong>
+                <span>★★★★★</span>
+              </div>
+
+              <p>
+                Đọc một mạch trong buổi tối.
+                Câu chữ nhẹ nhưng đọng lại rất lâu.
+              </p>
+
+              <small>12/11/2026</small>
+            </div>
+
+            <div className="review-card">
+              <div className="review-top">
+                <strong>Quốc Bảo</strong>
+                <span>★★★★★</span>
+              </div>
+
+              <p>
+                Sách đóng gói cẩn thận, giấy đẹp,
+                bìa không bị cong góc.
+              </p>
+
+              <small>03/11/2026</small>
+            </div>
+
+            <div className="review-card">
+              <div className="review-top">
+                <strong>Thu Hà</strong>
+                <span>★★★★☆</span>
+              </div>
+
+              <p>
+                Nội dung hay, hợp để tặng bạn bè.
+                Mong có thêm bản bìa cứng.
+              </p>
+
+              <small>28/10/2026</small>
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* RELATED BOOKS */}
+        <section className="related-books">
+
+          <div className="related-heading">
+            <h2>Có thể bạn cũng thích</h2>
+            <Link to="/books">Xem tất cả</Link>
+          </div>
+
+          <div className="related-grid">
+
+            {relatedBooks.map((item) => (
+              <Link
+                to={`/books/${item.id}`}
+                key={item.id}
+                className="related-card"
+              >
+                <BookCover book={item} className="related-cover" />
+
+                <h3>{item.name}</h3>
+                <p>{item.author}</p>
+                <strong className="related-price">
+                  {formatPrice(item.price)}
+                </strong>
+              </Link>
+            ))}
+
+          </div>
+
+        </section>
+
+      </div>
 
     </main>
   );

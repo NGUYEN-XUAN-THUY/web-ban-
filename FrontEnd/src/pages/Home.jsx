@@ -1,9 +1,12 @@
 import { Link } from "react-router-dom";
 import books from "../data/books";
 import BookCard from "../components/BookCard";
+import BookCover from "../components/BookCover";
 import ServiceFeatures from "../components/ServiceFeatures";
 function Home() {
-  const bestsellers = books.filter((book) => book.bestseller);
+  const taggedBestsellers = books.filter((book) => book.bestseller);
+  const bestsellers = (taggedBestsellers.length ? taggedBestsellers : books).slice(0, 10);
+  const newBooks = [...books].reverse().slice(0, 10);
 
   const categories = [
     "Văn học",
@@ -39,13 +42,12 @@ function Home() {
 
           <div className="hero-books">
             {books.slice(0, 3).map((book) => (
-              <div
+              <Link
                 key={book.id}
-                className="hero-book"
-                style={{ backgroundColor: book.color }}
+                to={`/books/${book.id}`}
               >
-                {book.name}
-              </div>
+                <BookCover book={book} className="hero-book" />
+              </Link>
             ))}
           </div>
         </div>
@@ -84,7 +86,7 @@ function Home() {
         </div>
 
         <div className="book-grid">
-          {[...books].reverse().map((book) => (
+          {newBooks.map((book) => (
             <BookCard key={book.id} book={book} />
           ))}
         </div>
