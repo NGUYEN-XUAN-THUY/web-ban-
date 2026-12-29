@@ -4,15 +4,13 @@ import Footer from "../components/Footer";
 
 function CustomerLayout() {
   return (
-    <>
+    <div className="customer-shell">
       <Header />
-
-      <main>
+      <div className="customer-content">
         <Outlet />
-      </main>
-
+      </div>
       <Footer />
-    </>
+    </div>
   );
 }
 

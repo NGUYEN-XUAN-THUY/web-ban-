@@ -1,4 +1,17 @@
 
+import alchemyCover from "../assets/books/alchemy.svg";
+import dacNhanTamCover from "../assets/books/dac-nhan-tam.svg";
+import sapiensCover from "../assets/books/sapiens.svg";
+import hoaVangCover from "../assets/books/hoa-vang.svg";
+import deMenCover from "../assets/books/de-men.svg";
+import atomicHabitsCover from "../assets/books/atomic-habits.svg";
+import cayCamNgotCover from "../assets/books/cay-cam-ngot.svg";
+import nghiGiauCover from "../assets/books/nghi-giau.svg";
+import cleanCodeCover from "../assets/books/clean-code.svg";
+import kiteRunnerCover from "../assets/books/kite-runner.svg";
+import tuoiTreCover from "../assets/books/tuoi-tre.svg";
+import veDiTuoiThoCover from "../assets/books/ve-di-tuoi-tho.svg";
+
 const books = [
   {
     id: 1,
@@ -7,34 +20,20 @@ const books = [
     price: 79000,
     oldPrice: 99000,
     category: "Văn học",
-    stock: 50,
-    rating: 4.8,
-    reviews: 126,
-    sold: 1240,
-    pages: 228,
-    publisher: "NXB Hội Nhà Văn",
-    description:
-      "Nhà giả kim kể về hành trình đi tìm kho báu của Santiago, một chàng chăn cừu trẻ. Cuốn sách truyền tải thông điệp về ước mơ và hành trình khám phá bản thân.",
+    cover: alchemyCover,
     color: "#286052",
-    bestseller: true
+    stock: true
   },
   {
     id: 2,
     name: "Đắc nhân tâm",
     author: "Dale Carnegie",
     price: 86000,
-    oldPrice: 108000,
-    category: "Kỹ năng sống",
-    stock: 35,
-    rating: 4.9,
-    reviews: 210,
-    sold: 980,
-    pages: 320,
-    publisher: "NXB Tổng Hợp",
-    description:
-      "Đắc nhân tâm cung cấp những nguyên tắc giao tiếp, ứng xử và xây dựng mối quan hệ hiệu quả.",
+    oldPrice: null,
+    category: "Kinh tế",
+    cover: dacNhanTamCover,
     color: "#b74730",
-    bestseller: true
+    stock: true
   },
   {
     id: 3,
@@ -43,16 +42,9 @@ const books = [
     price: 189000,
     oldPrice: 229000,
     category: "Lịch sử",
-    stock: 20,
-    rating: 4.8,
-    reviews: 150,
-    sold: 750,
-    pages: 560,
-    publisher: "NXB Thế Giới",
-    description:
-      "Sapiens đưa người đọc khám phá lịch sử hình thành và phát triển của loài người.",
+    cover: sapiensCover,
     color: "#26394f",
-    bestseller: true
+    stock: true
   },
   {
     id: 4,
@@ -61,16 +53,9 @@ const books = [
     price: 92000,
     oldPrice: null,
     category: "Văn học",
-    stock: 25,
-    rating: 4.9,
-    reviews: 180,
-    sold: 850,
-    pages: 378,
-    publisher: "NXB Trẻ",
-    description:
-      "Một câu chuyện tuổi thơ đầy cảm xúc về tình cảm gia đình, tình bạn và những kỷ niệm.",
+    cover: hoaVangCover,
     color: "#e3bd3d",
-    bestseller: true
+    stock: true
   },
   {
     id: 5,
@@ -79,16 +64,9 @@ const books = [
     price: 58000,
     oldPrice: null,
     category: "Thiếu nhi",
-    stock: 0,
-    rating: 4.7,
-    reviews: 95,
-    sold: 600,
-    pages: 180,
-    publisher: "NXB Kim Đồng",
-    description:
-      "Tác phẩm kể về những chuyến phiêu lưu thú vị của chú Dế Mèn.",
+    cover: deMenCover,
     color: "#a9c47c",
-    bestseller: true
+    stock: true
   },
   {
     id: 6,
@@ -97,16 +75,9 @@ const books = [
     price: 149000,
     oldPrice: 179000,
     category: "Kỹ năng sống",
-    stock: 40,
-    rating: 4.8,
-    reviews: 320,
-    sold: 1100,
-    pages: 320,
-    publisher: "NXB Thế Giới",
-    description:
-      "Atomic Habits hướng dẫn cách xây dựng thói quen tốt và loại bỏ thói quen xấu.",
+    cover: atomicHabitsCover,
     color: "#e9dfc7",
-    bestseller: true
+    stock: true
   },
   {
     id: 7,
@@ -115,16 +86,9 @@ const books = [
     price: 108000,
     oldPrice: null,
     category: "Văn học",
-    stock: 18,
-    rating: 4.9,
-    reviews: 145,
-    sold: 520,
-    pages: 244,
-    publisher: "NXB Hội Nhà Văn",
-    description:
-      "Câu chuyện cảm động về tuổi thơ và tình yêu thương.",
-    color: "#d88945",
-    bestseller: false
+    cover: cayCamNgotCover,
+    color: "#d98c60",
+    stock: false
   },
   {
     id: 8,
@@ -133,16 +97,9 @@ const books = [
     price: 98000,
     oldPrice: 125000,
     category: "Kinh tế",
-    stock: 30,
-    rating: 4.6,
-    reviews: 110,
-    sold: 430,
-    pages: 380,
-    publisher: "NXB Lao Động",
-    description:
-      "Cuốn sách chia sẻ những nguyên tắc tư duy và phát triển thành công.",
-    color: "#b89c65",
-    bestseller: false
+    cover: nghiGiauCover,
+    color: "#35483b",
+    stock: true
   },
   {
     id: 9,
@@ -151,16 +108,9 @@ const books = [
     price: 265000,
     oldPrice: null,
     category: "Công nghệ",
-    stock: 12,
-    rating: 4.8,
-    reviews: 90,
-    sold: 350,
-    pages: 464,
-    publisher: "Prentice Hall",
-    description:
-      "Cuốn sách về các nguyên tắc viết mã nguồn sạch và dễ bảo trì.",
-    color: "#34495e",
-    bestseller: false
+    cover: cleanCodeCover,
+    color: "#20604f",
+    stock: true
   },
   {
     id: 10,
@@ -169,16 +119,9 @@ const books = [
     price: 112000,
     oldPrice: null,
     category: "Văn học",
-    stock: 15,
-    rating: 4.7,
-    reviews: 85,
-    sold: 280,
-    pages: 400,
-    publisher: "NXB Văn Học",
-    description:
-      "Một câu chuyện về tình bạn, sự phản bội và lòng chuộc lỗi.",
-    color: "#67869b",
-    bestseller: false
+    cover: kiteRunnerCover,
+    color: "#8299bd",
+    stock: true
   },
   {
     id: 11,
@@ -187,16 +130,9 @@ const books = [
     price: 76000,
     oldPrice: 90000,
     category: "Kỹ năng sống",
-    stock: 22,
-    rating: 4.6,
-    reviews: 130,
-    sold: 460,
-    pages: 285,
-    publisher: "NXB Hội Nhà Văn",
-    description:
-      "Cuốn sách khuyến khích người trẻ học tập, trải nghiệm và phát triển bản thân.",
-    color: "#9a765c",
-    bestseller: false
+    cover: tuoiTreCover,
+    color: "#edc5b5",
+    stock: true
   },
   {
     id: 12,
@@ -204,17 +140,10 @@ const books = [
     author: "Nguyễn Nhật Ánh",
     price: 84000,
     oldPrice: null,
-    category: "Văn học",
-    stock: 28,
-    rating: 4.9,
-    reviews: 190,
-    sold: 670,
-    pages: 208,
-    publisher: "NXB Trẻ",
-    description:
-      "Tác phẩm đưa người đọc trở lại thế giới tuổi thơ hồn nhiên và trong sáng.",
-    color: "#8baf8c",
-    bestseller: false
+    category: "Thiếu nhi",
+    cover: veDiTuoiThoCover,
+    color: "#923d2c",
+    stock: true
   }
 ];
 

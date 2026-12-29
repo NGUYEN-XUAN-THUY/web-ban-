@@ -1,39 +1,99 @@
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap");
 
-/* Reset CSS */
-* {
+:root {
+  --ground: #faf7f1;
+  --surface: #ffffff;
+  --band: #f1eee7;
+  --ink: #1f2a24;
+  --mute: #5a675f;
+  --line: #e4ded3;
+  --green: #1f5e4b;
+  --green-dark: #174a3b;
+  --mint: #e3efe9;
+  --rust: #b5472f;
+  --line-strong: #8e877a;
+  --footer-text: #c9c3b6;
+
+  /* Compatibility aliases for the existing page styles. */
+  --primary-color: var(--green);
+  --dark-color: var(--ink);
+  --background-color: var(--ground);
+  --white-color: var(--surface);
+  --accent-color: var(--rust);
+  --border-color: var(--line);
+  --body-font: "Be Vietnam Pro", Arial, sans-serif;
+  --heading-font: "Lora", Georgia, serif;
+
+  font-family: var(--body-font);
+  color: var(--ink);
+  background: var(--ground);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background-color: #faf7f1;
-  color: #26352d;
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--body-font);
+  font-size: 14px;
+  line-height: 1.57;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 button {
   cursor: pointer;
-  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
 }
 
 .container {
-  width: 90%;
+  width: calc(100% - 80px);
   max-width: 1200px;
-  margin: 0 auto;
+  margin-inline: auto;
 }
 
-/* Màu sắc chủ đạo Nhà Sách Lá */
-:root {
-  --primary-color: #205c49;
-  --dark-color: #1d2b25;
-  --background-color: #faf7f1;
-  --white-color: #ffffff;
-  --accent-color: #b74730;
-  --border-color: #e8e2d8;
+h1,
+h2,
+h3,
+h4 {
+  color: var(--ink);
+  font-family: var(--heading-font);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: calc(100% - 32px);
+  }
 }

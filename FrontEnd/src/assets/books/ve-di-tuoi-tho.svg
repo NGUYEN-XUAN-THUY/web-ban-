@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7c473f"/><stop offset="1" stop-color="#f4d894"/></linearGradient><pattern id="grain" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1" fill="#fff" opacity=".12"/><circle cx="21" cy="24" r="1" fill="#fff" opacity=".1"/></pattern></defs>
+<rect width="600" height="900" fill="url(#bg)"/><rect width="600" height="900" fill="url(#grain)"/><path d="M30 30H570V770H30Z" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+<text x="300" y="92" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" letter-spacing="3" fill="#fff8e9">Nguyễn Nhật Ánh</text><path d="M115 125H485" stroke="#fff8e9" stroke-opacity=".65" stroke-width="2"/>
+<rect x="155" y="280" width="290" height="150" rx="18" fill="#f4d894" transform="rotate(-8 300 350)"/><path d="M210 275V425M390 275V425" stroke="#7c473f" stroke-width="4" stroke-dasharray="8 10" transform="rotate(-8 300 350)"/><circle cx="300" cy="350" r="40" fill="#df9b61"/><path d="M300 318L309 342L334 344L315 360L320 385L300 372L280 385L285 360L266 344L291 342Z" fill="#fff3d3"/>
+<text x="300" y="555" text-anchor="middle" font-family="Georgia,serif" font-size="43" font-weight="700" fill="#fff8e9"><tspan x="300" dy="0">Cho tôi xin một</tspan><tspan x="300" dy="55">vé đi tuổi thơ</tspan></text>
+<path d="M205 710H395" stroke="#fff8e9" stroke-opacity=".75" stroke-width="3"/><text x="300" y="748" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" letter-spacing="4" fill="#fff8e9" opacity=".85">BÌA TẠM</text>
+</svg>
